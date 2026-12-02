@@ -1,5 +1,7 @@
 <img src="tikyuu.png" alt="地球の画像" width="50%">
-![スクリーンショット](screenshot.png)
+
+<img src="スクリーンショット%202026-12-02%20221152.png" alt="スクリーンショット" width="50%">
+
 
 
 
