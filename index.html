@@ -229,8 +229,22 @@
     color: #f5efe3;
     opacity: 0;
     line-height: 2;
+    text-align: center;
   }
   #scene-zoom .text.show { animation: fadeIn 2.5s ease forwards; }
+
+  @media (max-width: 767px) {
+    #scene-zoom .text.split {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.9;
+    }
+    #scene-zoom .zoom-line {
+      display: block;
+      white-space: nowrap;
+    }
+  }
 
   @keyframes fadeIn {
     0% { opacity: 0; transform: translateY(10px); }
@@ -1371,14 +1385,18 @@ window.goToZoom = function() {
   showScene('zoom');
   // Start zoom-in animation: earth scales up from tiny
   const zoomText = document.getElementById('zoom-text');
+  const isMobile = window.matchMedia('(max-width: 767px)').matches;
   const lines = [
     'どこかの部屋　どこかの街',
-    '同じ地球のどこかに　あなたはいてくれます',
+    isMobile
+      ? '<span class="zoom-line">同じ地球のどこかに</span><span class="zoom-line">あなたはいてくれます</span>'
+      : '同じ地球のどこかに　あなたはいてくれます',
   ];
   let idx = 0;
   zoomText.innerHTML = '';
   const showNext = () => {
     if (idx < lines.length) {
+      zoomText.classList.toggle('split', isMobile && idx === 1);
       zoomText.innerHTML = lines[idx];
       zoomText.classList.remove('show');
       void zoomText.offsetWidth;
