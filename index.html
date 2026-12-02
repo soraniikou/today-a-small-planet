@@ -428,11 +428,31 @@
   #scene-future .center.is-closing {
     animation: none;
     opacity: 1;
-    max-width: none;
-    white-space: nowrap;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: fit-content;
+    max-width: min(92vw, 22em);
+    white-space: normal;
     letter-spacing: 0.14em;
     line-height: 1.6;
     font-size: clamp(0.95rem, 3.4vw, 1.35rem);
+    text-align: left;
+    gap: 0.15em;
+  }
+
+  #scene-future .center.is-closing .future-line {
+    width: auto;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  #scene-future .center.is-closing .future-line:nth-child(2) {
+    padding-left: 1.6em;
+  }
+
+  #scene-future .center.is-closing .future-line:nth-child(3) {
+    padding-left: 3.2em;
   }
 
   #scene-future .bottom {
@@ -657,7 +677,11 @@ let autoSpinActive = false;
 
 const FUTURE_BG_MS = 12000;
 const FUTURE_CHAR_MS = 285;
-const FUTURE_CLOSING_TEXT = '全ての出来事が大切な人に出会うためだった';
+const FUTURE_CLOSING_LINES = [
+  '全ての出来事が',
+  '大切な人に',
+  '出会うためだったのかも',
+];
 const FUTURE_OPENING_LINE1 = 'あなたを大切に思っている人が';
 const FUTURE_OPENING_LINE2 = 'どこかにいます';
 
@@ -754,13 +778,22 @@ function beginFutureClosingSequence() {
 }
 
 function typewriteFutureClosing(el) {
+  el.innerHTML = FUTURE_CLOSING_LINES.map(() => '<span class="future-line"></span>').join('');
+  const lineEls = el.querySelectorAll('.future-line');
+  let line = 0;
   let i = 0;
   const step = () => {
     if (currentScene !== 'future') return;
-    if (i >= FUTURE_CLOSING_TEXT.length) return;
-    el.textContent += FUTURE_CLOSING_TEXT[i];
+    if (line >= FUTURE_CLOSING_LINES.length) return;
+    lineEls[line].textContent += FUTURE_CLOSING_LINES[line][i];
     i++;
-    futureClosingTimer = setTimeout(step, FUTURE_CHAR_MS);
+    if (i >= FUTURE_CLOSING_LINES[line].length) {
+      line++;
+      i = 0;
+    }
+    if (line < FUTURE_CLOSING_LINES.length) {
+      futureClosingTimer = setTimeout(step, FUTURE_CHAR_MS);
+    }
   };
   step();
 }
